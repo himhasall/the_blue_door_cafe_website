@@ -1,0 +1,146 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #ffffff;
+  color: #1c1c1c;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Watercolor wash texture — paper feel for cream/white sections */
+.paper-cream {
+  background-color: #fdf5e6;
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(245, 220, 200, 0.18) 0%, transparent 38%),
+    radial-gradient(circle at 88% 72%, rgba(197, 212, 184, 0.14) 0%, transparent 42%),
+    radial-gradient(circle at 50% 100%, rgba(184, 205, 224, 0.10) 0%, transparent 50%);
+}
+
+.paper-white {
+  background-color: #ffffff;
+  background-image:
+    radial-gradient(circle at 8% 22%, rgba(245, 220, 200, 0.10) 0%, transparent 35%),
+    radial-gradient(circle at 92% 78%, rgba(197, 212, 184, 0.08) 0%, transparent 40%);
+}
+
+.paper-hero {
+  background:
+    radial-gradient(circle at 18% 25%, rgba(245, 230, 163, 0.18) 0%, transparent 45%),
+    radial-gradient(circle at 80% 30%, rgba(245, 220, 200, 0.20) 0%, transparent 40%),
+    radial-gradient(circle at 70% 80%, rgba(197, 212, 184, 0.14) 0%, transparent 45%),
+    radial-gradient(circle at 25% 85%, rgba(184, 205, 224, 0.12) 0%, transparent 40%),
+    linear-gradient(180deg, #fff9ee 0%, #fdf5e6 100%);
+}
+
+.paper-sage {
+  background-color: #eff5ee;
+  background-image:
+    radial-gradient(circle at 15% 20%, rgba(245, 220, 200, 0.16) 0%, transparent 40%),
+    radial-gradient(circle at 85% 70%, rgba(184, 205, 224, 0.12) 0%, transparent 45%);
+}
+
+/* Gallery frame — thin border + matte padding, hover lifts subtly */
+.gallery-frame {
+  background: #ffffff;
+  border: 1px solid #e8e3dd;
+  padding: 10px;
+  border-radius: 6px;
+  box-shadow: 0 1px 2px rgba(28, 28, 28, 0.04);
+  transition: box-shadow 360ms ease, transform 360ms ease;
+}
+
+.gallery-frame:hover {
+  box-shadow: 0 14px 32px -12px rgba(28, 28, 28, 0.18), 0 4px 10px -2px rgba(28, 28, 28, 0.06);
+  transform: translateY(-2px);
+}
+
+/* Photo placeholder gradient variants — warm watercolor washes */
+.placeholder-peach {
+  background:
+    radial-gradient(circle at 30% 30%, #fff0e0 0%, transparent 60%),
+    radial-gradient(circle at 75% 70%, #f5dcc8 0%, transparent 65%),
+    linear-gradient(135deg, #fff5ea 0%, #f5dcc8 100%);
+}
+
+.placeholder-blue {
+  background:
+    radial-gradient(circle at 25% 30%, #e8f0f8 0%, transparent 60%),
+    radial-gradient(circle at 75% 70%, #b8cde0 0%, transparent 60%),
+    linear-gradient(135deg, #f0f6fb 0%, #b8cde0 100%);
+}
+
+.placeholder-sage {
+  background:
+    radial-gradient(circle at 30% 30%, #eff5ee 0%, transparent 60%),
+    radial-gradient(circle at 75% 70%, #c5d4b8 0%, transparent 60%),
+    linear-gradient(135deg, #f5f8f3 0%, #c5d4b8 100%);
+}
+
+.placeholder-warm {
+  background:
+    radial-gradient(circle at 20% 25%, #fff5d6 0%, transparent 55%),
+    radial-gradient(circle at 80% 75%, #f5dcc8 0%, transparent 60%),
+    linear-gradient(135deg, #fff9ee 0%, #f5e6a3 60%, #f5dcc8 100%);
+}
+
+.placeholder-mixed {
+  background:
+    radial-gradient(circle at 20% 30%, #f5dcc8 0%, transparent 50%),
+    radial-gradient(circle at 80% 30%, #b8cde0 0%, transparent 55%),
+    radial-gradient(circle at 50% 80%, #c5d4b8 0%, transparent 55%),
+    linear-gradient(135deg, #fff9ee 0%, #fdf5e6 100%);
+}
+
+/* Gallery scroll strip — slow, pausable */
+.gallery-track {
+  display: flex;
+  width: max-content;
+  animation: gallery-scroll 48s linear infinite;
+}
+
+.gallery-mask:hover .gallery-track {
+  animation-play-state: paused;
+}
+
+@keyframes gallery-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* Edge fade for gallery strip */
+.gallery-mask {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
+          mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
+}
+
+/* Watermark text inside placeholder photo */
+.placeholder-label {
+  font-family: var(--font-inter), sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(122, 122, 114, 0.55);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .gallery-track { animation: none; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Focus ring */
+:focus-visible {
+  outline: 2px solid #2e5e8c;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
